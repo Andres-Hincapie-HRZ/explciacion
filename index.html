@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explicación Ejercicio 8 - Matriz Cuadrada</title>
+
+<style>
+*{
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:15px;
+    line-height:1.7;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#1e3a8a;
+    text-align:center;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+h2{
+    color:#2563eb;
+    margin-top:30px;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+p, li{
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+}
+
+.code{
+    background:#1e293b;
+    color:#f8fafc;
+    padding:15px;
+    border-radius:8px;
+    overflow-x:auto;
+    margin-top:10px;
+    font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.note{
+    background:#eff6ff;
+    border-left:5px solid #2563eb;
+    padding:15px;
+    margin-top:15px;
+    border-radius:6px;
+}
+
+.codigo-final{
+    background:#0f172a;
+    color:#a5f3fc;
+    padding:20px;
+    border-radius:10px;
+    overflow-x:auto;
+    margin-top:15px;
+    font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: 1.8;
+}
+
+.copy-btn{
+    display:block;
+    margin:15px auto;
+    padding:12px 30px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:1rem;
+    cursor:pointer;
+    transition: background 0.3s;
+}
+
+.copy-btn:hover{
+    background:#1d4ed8;
+}
+
+@media (max-width: 600px){
+    body{
+        padding:10px;
+    }
+    .container{
+        padding:15px;
+    }
+    .code, .codigo-final{
+        padding:10px;
+        font-size:0.8rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Explicación Paso a Paso - Ejercicio 8</h1>
+
+<p>
+Mira princesa 😊, te explico paso a paso cómo resolver el ejercicio y qué significa cada método o instrucción utilizada.
+</p>
+
+<h2>1. Crear la matriz</h2>
+
+<div class="code">matriz = []</div>
+
+<p>
+Creamos una lista vacía llamada <strong>matriz</strong>.
+Una lista sirve para almacenar varios datos.
+En este ejercicio almacenará todas las filas que ingrese el usuario.
+</p>
+
+<div class="note">
+Una matriz en Python se representa como una lista que contiene otras listas.
+</div>
+
+<h2>2. Solicitar filas al usuario</h2>
+
+<div class="code">while True:</div>
+
+<p>
+<strong>while</strong> significa "mientras".
+<strong>True</strong> significa verdadero.
+El ciclo se ejecutará infinitamente hasta que se utilice la instrucción <strong>break</strong>.
+</p>
+
+<div class="code">fila = input("Ingrese una fila: ")</div>
+
+<p>
+La función <strong>input()</strong> permite que el usuario escriba información desde el teclado.
+</p>
+
+<h2>3. Finalizar el ingreso de datos</h2>
+
+<div class="code">if fila.lower() == "done":
+    break</div>
+
+<p>
+<strong>if</strong> significa "si".
+</p>
+<p>
+<strong>lower()</strong> convierte cualquier texto a minúsculas.
+</p>
+<p>
+<strong>==</strong> compara dos valores.
+</p>
+<p>
+<strong>break</strong> finaliza el ciclo inmediatamente.
+</p>
+
+<p>Por ejemplo:</p>
+
+<div class="code">DONE
+Done
+done</div>
+
+<p>Todos serán convertidos a:</p>
+
+<div class="code">done</div>
+
+<h2>4. Separar los números</h2>
+
+<div class="code">elementos = fila.split(",")</div>
+
+<p>
+El método <strong>split()</strong> divide una cadena de texto utilizando el carácter indicado.
+</p>
+
+<p>Si el usuario escribe:</p>
+<div class="code">1,2,3</div>
+
+<p>Obtendremos:</p>
+<div class="code">["1", "2", "3"]</div>
+
+<h2>5. Convertir los textos en números enteros</h2>
+
+<div class="code">nueva_fila = []
+
+for elemento in elementos:
+    nueva_fila.append(int(elemento))</div>
+
+<p>
+<strong>for</strong> recorre cada elemento de la lista.
+</p>
+<p>
+<strong>int()</strong> convierte texto a número entero.
+</p>
+<p>
+<strong>append()</strong> agrega un elemento al final de una lista.
+</p>
+
+<p>Resultado:</p>
+<div class="code">[1, 2, 3]</div>
+
+<h2>6. Agregar la fila a la matriz</h2>
+
+<div class="code">matriz.append(nueva_fila)</div>
+
+<p>Cada fila convertida se agrega dentro de la matriz.</p>
+
+<p>Ejemplo:</p>
+<div class="code">[
+ [1,2,3],
+ [4,5,6],
+ [7,8,9]
+]</div>
+
+<h2>7. Contar las filas</h2>
+
+<div class="code">cantidad_filas = len(matriz)</div>
+
+<p>
+<strong>len()</strong> significa longitud. Sirve para contar elementos.
+</p>
+
+<p>Ejemplo:</p>
+<div class="code">len([1,2,3])</div>
+<p>Resultado:</p>
+<div class="code">3</div>
+
+<h2>8. Verificar si la matriz es cuadrada</h2>
+
+<div class="code">es_cuadrada = True
+
+for fila in matriz:
+    if len(fila) != cantidad_filas:
+        es_cuadrada = False</div>
+
+<p>
+Inicialmente asumimos que la matriz es cuadrada.
+</p>
+<p>
+<strong>!=</strong> significa diferente de.
+</p>
+<p>
+Si alguna fila tiene una cantidad de columnas distinta al número de filas, entonces la matriz no será cuadrada.
+</p>
+
+<h2>9. Mostrar el resultado</h2>
+
+<div class="code">if es_cuadrada:
+    print("La matriz es cuadrada")
+else:
+    print("La matriz no es cuadrada")</div>
+
+<p>
+<strong>print()</strong> muestra información en pantalla.
+</p>
+<p>
+<strong>else</strong> significa "de lo contrario".
+</p>
+
+<h2>10. Verificar si es una matriz identidad</h2>
+
+<p>Una matriz identidad cumple dos condiciones:</p>
+
+<ul>
+<li>Todos los elementos de la diagonal principal son 1.</li>
+<li>Todos los demás elementos son 0.</li>
+</ul>
+
+<p>Ejemplo:</p>
+<div class="code">[
+ [1,0,0],
+ [0,1,0],
+ [0,0,1]
+]</div>
+
+<p>
+Para verificarlo se recorren filas y columnas utilizando los índices <strong>i</strong> y <strong>j</strong>.
+</p>
+<p>
+Si <strong>i == j</strong>, estamos en la diagonal principal y debe existir un 1.
+</p>
+<p>
+Si <strong>i != j</strong>, debe existir un 0.
+</p>
+
+<div class="note">
+Con estos pasos se cumple completamente el ejercicio y además se entiende el propósito de cada estructura, función y método utilizado en el programa.
+</div>
+
+<h2>📋 Código Completo (Copiar y Pegar)</h2>
+
+<div class="codigo-final" id="codigoFinal"># Ejercicio 8 - Verificar si una matriz es cuadrada y si es identidad
+
+# Paso 1: Crear la matriz vacía
+matriz = []
+
+# Paso 2: Solicitar filas al usuario
+print("Ingrese las filas de la matriz separadas por comas.")
+print("Escriba 'done' para finalizar.")
+
+while True:
+    fila = input("Ingrese una fila (ej: 1,2,3): ")
+
+    # Paso 3: Verificar si el usuario quiere terminar
+    if fila.lower() == "done":
+        break
+
+    # Paso 4: Separar los números
+    elementos = fila.split(",")
+
+    # Paso 5: Convertir textos a números enteros
+    nueva_fila = []
+    for elemento in elementos:
+        nueva_fila.append(int(elemento))
+
+    # Paso 6: Agregar la fila a la matriz
+    matriz.append(nueva_fila)
+
+# Paso 7: Contar las filas
+cantidad_filas = len(matriz)
+
+# Paso 8: Verificar si la matriz es cuadrada
+es_cuadrada = True
+
+for fila in matriz:
+    if len(fila) != cantidad_filas:
+        es_cuadrada = False
+
+# Paso 9: Mostrar resultado
+if es_cuadrada:
+    print("La matriz es cuadrada")
+else:
+    print("La matriz no es cuadrada")
+
+# Paso 10: Verificar si es matriz identidad (solo si es cuadrada)
+if es_cuadrada:
+    es_identidad = True
+
+    for i in range(cantidad_filas):
+        for j in range(cantidad_filas):
+            if i == j:
+                if matriz[i][j] != 1:
+                    es_identidad = False
+            else:
+                if matriz[i][j] != 0:
+                    es_identidad = False
+
+    if es_identidad:
+        print("La matriz es una matriz identidad")
+    else:
+        print("La matriz NO es una matriz identidad")
+</div>
+
+<button class="copy-btn" onclick="copiarCodigo()">📋 Copiar Código</button>
+
+<div class="note">
+<strong>Instrucciones:</strong> Presiona el botón de arriba para copiar el código completo. Luego pégalo en tu editor de Python o en Google Colab.
+</div>
+
+</div>
+
+<script>
+function copiarCodigo(){
+    const codigo = document.getElementById('codigoFinal').innerText;
+    navigator.clipboard.writeText(codigo).then(function(){
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = '✅ ¡Copiado!';
+        setTimeout(function(){
+            btn.textContent = '📋 Copiar Código';
+        }, 2000);
+    });
+}
+</script>
+
+</body>
+</html>
